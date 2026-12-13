@@ -213,7 +213,7 @@ python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt -r requirements-dev.txt
 export JWT_SECRET="replace-with-a-long-random-secret"
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 4000
 ```
 
 ### 3. Start the frontend
@@ -228,7 +228,7 @@ npm run dev
 For local development, set:
 
 ```env
-VITE_API_BASE_URL=http://127.0.0.1:8000
+VITE_API_BASE_URL=http://127.0.0.1:4000
 ```
 
 ## Environment variables
@@ -239,7 +239,7 @@ VITE_API_BASE_URL=http://127.0.0.1:8000
 | `JWT_SECRET` | Backend | Signs authentication tokens | Required secure random value |
 | `ALLOWED_ORIGIN` | Backend | Comma-separated frontend origins | `http://localhost:3000` |
 | `GOOGLE_WEB_CLIENT_ID` | Backend | Optional Google Identity verification | Unset when disabled |
-| `VITE_API_BASE_URL` | Frontend | Public backend API base URL | `http://127.0.0.1:8000` |
+| `VITE_API_BASE_URL` | Frontend | Public backend API base URL | `http://127.0.0.1:4000` |
 | `VITE_GOOGLE_WEB_CLIENT_ID` | Frontend | Optional Google Identity button | Unset when disabled |
 
 > [!IMPORTANT]
