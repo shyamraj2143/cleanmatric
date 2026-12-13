@@ -21,7 +21,7 @@ export const normalizeApiBaseUrl = (
   fallback = DEFAULT_BACKEND_URL,
 ) => {
   const candidate = String(value || '').trim().replace(/\/$/, '')
-  if (!candidate) return isLocalHostname(hostname) ? 'http://127.0.0.1:8000' : fallback
+  if (!candidate) return isLocalHostname(hostname) ? 'http://127.0.0.1:4000' : fallback
 
   try {
     const parsed = new URL(candidate)
@@ -32,7 +32,7 @@ export const normalizeApiBaseUrl = (
     return candidate
   } catch {
     console.warn(`CleanMetric ignored invalid API URL: ${candidate}`)
-    return isLocalHostname(hostname) ? 'http://127.0.0.1:8000' : fallback
+    return isLocalHostname(hostname) ? 'http://127.0.0.1:4000' : fallback
   }
 }
 

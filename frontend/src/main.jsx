@@ -5,7 +5,7 @@ import App from './App'
 import { AuthProvider } from './auth/AuthContext'
 import AppErrorBoundary from './components/AppErrorBoundary'
 import AuthHomeButton from './components/AuthHomeButton'
-import { DEFAULT_BACKEND_URL, normalizeApiBaseUrl } from './config'
+import { DEFAULT_BACKEND_URL, isLocalHostname, normalizeApiBaseUrl } from './config'
 import { applyInitialTheme, PreferencesProvider } from './settings/PreferencesContext'
 import './styles/style.css'
 import './styles/landing.css'
@@ -18,7 +18,7 @@ async function bootstrapBackendConfig() {
   const configuredBackend = normalizeApiBaseUrl(
     currentConfig.VITE_API_BASE_URL
       || import.meta.env.VITE_API_BASE_URL
-      || DEFAULT_BACKEND_URL,
+      || (isLocalHostname() ? '' : DEFAULT_BACKEND_URL),
   )
   const useProxy = String(
     currentConfig.VITE_USE_API_PROXY

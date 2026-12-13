@@ -5,7 +5,7 @@ const currentHostname = globalThis.location?.hostname || ''
 const isLocalDevelopment = currentHostname === 'localhost' || currentHostname === '127.0.0.1' || currentHostname === ''
 const configuredBaseUrl = getConfigValue('VITE_API_BASE_URL', 'VITE_API_URL').replace(/\/$/, '')
 const useSameOriginProxy = !isLocalDevelopment && getConfigValue('VITE_USE_API_PROXY').toLowerCase() === 'true'
-const publicBaseUrl = configuredBaseUrl || (isLocalDevelopment ? 'http://127.0.0.1:8000' : 'https://amusing-renewal-production.up.railway.app')
+const publicBaseUrl = configuredBaseUrl || (isLocalDevelopment ? 'http://127.0.0.1:4000' : 'https://amusing-renewal-production.up.railway.app')
 
 export const API_BASE_URL = useSameOriginProxy ? '' : publicBaseUrl
 
